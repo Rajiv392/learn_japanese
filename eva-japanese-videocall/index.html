@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>E.V.A. Japanese: learn to speak Japanese with a friendly AI tutor</title>
+<meta name="description" content="Learn conversational Japanese from zero with romaji, audio, quizzes, spaced repetition and an AI tutor. Free, no sign-up.">
+<meta name="theme-color" content="#f6f3ec"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="canonical" href="https://YOUR-DOMAIN.com/">
+<meta property="og:title" content="E.V.A. Japanese"><meta property="og:description" content="Speak Japanese from day one: romaji, audio, quizzes and an AI tutor."><meta property="og:type" content="website"><meta property="og:url" content="https://YOUR-DOMAIN.com/">
+<style>
+:root{--bg:#f6f3ec;--card:#fffdf8;--ink:#2d3340;--mute:#6a7080;--acc:#5d7399;--soft:#e8ecf3;--ok:#4f8a68;--bad:#b86a55;--line:#e4ddcf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#2a2c31;--card:#33363c;--ink:#ebe7df;--mute:#a7abb4;--acc:#a3b3d6;--soft:#3d414b;--ok:#8fc2a0;--bad:#e0a08d;--line:#444851}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#2a2c31;--card:#33363c;--ink:#ebe7df;--mute:#a7abb4;--acc:#a3b3d6;--soft:#3d414b;--ok:#8fc2a0;--bad:#e0a08d;--line:#444851}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;margin:0 0 .4em;line-height:1.25}
+header{display:flex;align-items:center;gap:.7rem;padding:1rem 1.2rem .4rem;max-width:860px;margin:auto}
+.orb{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--acc) 70%);box-shadow:0 0 0 5px var(--soft)}
+nav{display:flex;gap:.4rem;overflow-x:auto;padding:.4rem 1.2rem;max-width:860px;margin:auto}
+nav button{flex:none;border:0;background:none;color:var(--mute);padding:.5rem .9rem;border-radius:99px;font:inherit;cursor:pointer}
+nav button.on{background:var(--soft);color:var(--ink);font-weight:600}
+main{max-width:860px;margin:auto;padding:.6rem 1.2rem 3rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin:.7rem 0}
+.row{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.7rem}
+button.b,a.b{border:1px solid var(--acc);background:var(--acc);color:var(--card);padding:.55rem 1rem;border-radius:10px;font:inherit;cursor:pointer}
+button.g{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:.5rem .9rem;border-radius:10px;font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem;max-width:100%}
+.jp{font-size:1.5rem;font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif}
+.m{color:var(--mute);font-size:.92rem}.bar{height:8px;background:var(--soft);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.opt{display:block;width:100%;text-align:left;margin:.4rem 0}
+.msg{padding:.6rem .8rem;border-radius:12px;margin:.4rem 0;white-space:pre-wrap;max-width:88%}
+.msg.u{background:var(--soft);margin-left:auto}.msg.e{background:var(--card);border:1px solid var(--line)}
+.cal{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}.cal i{aspect-ratio:1;border-radius:4px;background:var(--soft)}
+.big{font-size:1.8rem;font-family:Georgia,serif}.tile{display:inline-block;padding:.35rem .7rem;border:1px solid var(--line);border-radius:10px;background:var(--soft);margin:.15rem}
+#tst{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.5rem 1rem;border-radius:99px;display:none;font-size:.9rem}
+@media (prefers-reduced-motion:no-preference){.orb.talk{animation:p 1s ease-in-out infinite}@keyframes p{50%{transform:scale(1.15)}}}
+.stage{position:relative;background:linear-gradient(#cfd9ea,#eee6da);border-radius:16px;overflow:hidden;height:min(52vh,420px)}
+.stage>svg{width:100%;height:100%}.stage video{position:absolute;right:8px;top:8px;width:28%;max-width:170px;border-radius:10px;transform:scaleX(-1)}
+.sub{text-align:center;min-height:6rem}.mouth{transform-box:fill-box;transform-origin:center;transform:scaleY(.25)}
+.talk .mouth{animation:m .28s ease-in-out infinite alternate}@keyframes m{to{transform:scaleY(1)}}
+.face{width:110px;height:110px}
+main[data-v=quiz]{max-width:760px}
+@media (min-width:900px){
+body{display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh;min-height:100dvh}
+header{grid-column:1;grid-row:1;margin:0;max-width:none;padding:1.2rem 1rem;align-items:flex-start;border-right:1px solid var(--line)}
+nav{grid-column:1;grid-row:2;flex-direction:column;margin:0;max-width:none;padding:.4rem .8rem;border-right:1px solid var(--line);overflow:visible;position:sticky;top:0;align-self:start}
+nav button{text-align:left;border-radius:10px}
+main{grid-column:2;grid-row:1/3;width:100%;max-width:1600px;margin:0 auto;padding:1.5rem clamp(1.2rem,3vw,3rem)}
+.grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.orb{flex:none}nav{height:100%}
+main[data-v=learn],main[data-v=settings],main[data-v=progress],main[data-v=friend],#vl{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:0 1rem;align-content:start}
+main[data-v=learn]>:not(.row.sp),main[data-v=settings]>h2,main[data-v=progress]>h2,main[data-v=progress]>.grid,main[data-v=friend]>h2,main[data-v=friend]>p{grid-column:1/-1}
+main[data-v=learn]>button{justify-self:start}
+main[data-v=speak]{display:flex;flex-direction:column;height:100dvh}
+main[data-v=speak]>.card{flex:1;overflow-y:auto}
+.call{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:1rem;height:calc(100dvh - 3rem)}
+.call .stage{height:100%;min-height:360px}
+.side{display:flex;flex-direction:column;min-height:0}
+.side .sub{flex:1;display:flex;flex-direction:column;justify-content:center;font-size:1.15rem;overflow-y:auto;margin-top:0}
+}
+</style></head><body>
+<header><div class="orb" id="orb"></div><div><h1 style="margin:0;font-size:1.3rem">E.V.A. Japanese</h1><div class="m">Learn to speak, one small step a day</div></div></header>
+<nav id="nav"></nav><main id="main"></main><div id="tst" role="status"></div>
+<script>
+// ---------- Curriculum data (edit or add lessons here) ----------
+const L=[
+{t:"Greetings",g:"Greet people at any time of day",w:[["こんにちは","Konnichiwa","Hello / good afternoon"],["おはようございます","Ohayou gozaimasu","Good morning (polite)"],["こんばんは","Konbanwa","Good evening"],["ありがとうございます","Arigatou gozaimasu","Thank you (polite)"],["すみません","Sumimasen","Excuse me / sorry"],["さようなら","Sayounara","Goodbye"]]},
+{t:"Introductions",g:"Introduce yourself",w:[["はじめまして","Hajimemashite","Nice to meet you"],["わたしは〜です","Watashi wa ~ desu","I am ~"],["よろしくおねがいします","Yoroshiku onegaishimasu","Please be kind to me / pleased to meet you"],["おなまえは？","O-namae wa?","What is your name?"],["がくせい","Gakusei","Student"],["だいがく","Daigaku","University"]]},
+{t:"Yes, no and please",g:"Answer simply and politely",w:[["はい","Hai","Yes"],["いいえ","Iie","No"],["ください","Kudasai","Please give me"],["どうぞ","Douzo","Please, go ahead"],["だいじょうぶ","Daijoubu","It is okay"],["わかりません","Wakarimasen","I do not understand"]]},
+{t:"Numbers 1–10",g:"Count from one to ten",w:[["いち","Ichi","One"],["に","Ni","Two"],["さん","San","Three"],["よん","Yon","Four"],["ご","Go","Five"],["ろく","Roku","Six"],["なな","Nana","Seven"],["はち","Hachi","Eight"],["きゅう","Kyuu","Nine"],["じゅう","Juu","Ten"]]},
+{t:"Days and dates",g:"Talk about days of the week",w:[["きょう","Kyou","Today"],["あした","Ashita","Tomorrow"],["げつようび","Getsuyoubi","Monday"],["かようび","Kayoubi","Tuesday"],["すいようび","Suiyoubi","Wednesday"],["もくようび","Mokuyoubi","Thursday"],["きんようび","Kinyoubi","Friday"],["どようび","Doyoubi","Saturday"],["にちようび","Nichiyoubi","Sunday"]]},
+{t:"Food and drink",g:"Name and describe what you eat",w:[["みず","Mizu","Water"],["おちゃ","Ocha","Tea"],["ごはん","Gohan","Rice / meal"],["たべます","Tabemasu","To eat"],["のみます","Nomimasu","To drink"],["おいしい","Oishii","Delicious"]]},
+{t:"Likes and dislikes",g:"Say what you like",w:[["すき","Suki","Like"],["きらい","Kirai","Dislike"],["〜がすきです","~ ga suki desu","I like ~"],["ともだち","Tomodachi","Friend"],["アニメ","Anime","Anime"],["たべもの","Tabemono","Food"]]},
+{t:"Directions",g:"Find your way around",w:[["どこ","Doko","Where"],["えき","Eki","Station"],["トイレ","Toire","Toilet"],["みぎ","Migi","Right"],["ひだり","Hidari","Left"],["まっすぐ","Massugu","Straight ahead"]]},
+{t:"Ordering and shopping",g:"Ask for things and prices",w:[["これ","Kore","This"],["いくらですか","Ikura desu ka","How much is it?"],["メニュー","Menyuu","Menu"],["おねがいします","Onegaishimasu","Please (making a request)"],["おかいけいおねがいします","Okaikei onegaishimasu","The bill, please"]]},
+{t:"Everyday verbs",g:"Say what you do",w:[["いきます","Ikimasu","To go"],["きます","Kimasu","To come"],["みます","Mimasu","To see / watch"],["ききます","Kikimasu","To listen / ask"],["はなします","Hanashimasu","To speak"],["べんきょうします","Benkyou shimasu","To study"]]},
+{t:"Small talk and manners",g:"Be friendly and polite in daily life",w:[["おげんきですか","O-genki desu ka","How are you?"],["げんきです","Genki desu","I am well"],["またあした","Mata ashita","See you tomorrow (casual)"],["おやすみなさい","Oyasuminasai","Good night"],["いただきます","Itadakimasu","Said before eating"],["ごちそうさまでした","Gochisousama deshita","Said after eating (thanks for the meal)"]]}
+];
+const ALL=L.flatMap((l,i)=>l.w.map((w,j)=>({k:i+"."+j,jp:w[0],ro:w[1],en:w[2],li:i})));
+// ---------- Storage (swap this layer for a backend later) ----------
+let S={xp:0,done:{},srs:{},days:{},q:[0,0],goal:10,lvl:"Beginner",key:"",bm:[],fp:[],miss:{},msgs:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem("eva")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("eva",JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dk=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>dk(new Date()),shuf=a=>[...a].sort(()=>Math.random()-.5);
+function streak(){let n=0,d=new Date();if(!S.days[dk(d)])d.setDate(d.getDate()-1);while(S.days[dk(d)]){n++;d.setDate(d.getDate()-1)}return n}
+const toast=t=>{const e=$("#tst");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2800)};
+// ---------- Speech ----------
+let slow=false,AI=false;fetch("/api/chat").then(r=>r.json()).then(j=>{AI=!!j.ready;if(v==="speak")render()}).catch(()=>{});
+function say(t,cb){if(!("speechSynthesis" in window))return toast("Audio is not supported in this browser.");
+speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=slow?.55:.9;
+const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith("ja"));if(v)u.voice=v;else toast("No Japanese voice found; the sound may be off.");
+u.onstart=()=>$("#orb").classList.add("talk");u.onend=()=>{$("#orb").classList.remove("talk");cb&&cb()};speechSynthesis.speak(u)}
+function hear(cb){const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!R)return toast("Speech recognition is not available here. Please type instead.");
+const r=new R();r.lang="ja-JP";r.onresult=e=>cb(e.results[0][0].transcript);
+r.onerror=e=>toast(e.error==="not-allowed"?"Microphone blocked. Allow it in your browser, or type instead.":"Could not hear you ("+e.error+"). Try again or type.");
+r.onstart=()=>toast("Listening…");try{r.start()}catch(e){toast("Microphone is busy. Try again.")}}
+// ---------- Progress helpers ----------
+const unlocked=()=>{let n=L.findIndex((_,i)=>!S.done[i]);if(n<0)n=L.length-1;return ALL.filter(w=>w.li<=n)};
+const due=()=>ALL.filter(w=>S.srs[w.k]&&S.srs[w.k].due<=Date.now());
+function grade(k,ok){const s=S.srs[k]||{box:0},iv=[0,1,2,4,8,16];s.box=ok?Math.min(5,s.box+1):0;s.due=Date.now()+iv[s.box]*864e5;S.srs[k]=s;
+if(!ok)S.miss[k]=(S.miss[k]||0)+1;S.q[1]++;if(ok){S.q[0]++;S.xp+=10}S.days[today()]=(S.days[today()]||0)+1;save()}
+// ---------- State ----------
+let v="home",curLesson=null,KQ=null,KS="hira",HF=false,Q=null,Rp=null,M=[],lastMsg=null,F={t:0,sc:[0,0],w:null,show:false,n:["Me","Friend"]};
+const tabs=[["home","Home"],["learn","Learn"],["kana","Kana & Kanji"],["speak","Speak with E.V.A."],["call","Video call"],["practice","Practice"],["vocab","Vocabulary"],["friend","Friend mode"],["progress","Progress"],["settings","Settings"]];
+const go=x=>{if(v==="call")endCall();v=x;KQ=null;curLesson=null;Q=null;Rp=null;render()};
+const sp=(t)=>`<button class="g" aria-label="Play audio" onclick="say(this.dataset.t)" data-t="${esc(t)}">🔊</button>`;
+// ---------- Quiz engine ----------
+const SENT=[["Watashi wa gakusei desu","わたしはがくせいです","I am a student",1],["Kyou wa getsuyoubi desu","きょうはげつようびです","Today is Monday",4],["Ocha o kudasai","おちゃをください","Please give me tea",5],["Mizu o nomimasu","みずをのみます","I drink water",5],["Gohan o tabemasu","ごはんをたべます","I eat a meal",5],["Anime ga suki desu","アニメがすきです","I like anime",6],["Eki wa doko desu ka","えきはどこですか","Where is the station?",7],["Toire wa doko desu ka","トイレはどこですか","Where is the toilet?",7],["Kore wa ikura desu ka","これはいくらですか","How much is this?",8],["Menyuu o onegaishimasu","メニューをおねがいします","The menu, please",8],["Eki ni ikimasu","えきにいきます","I go to the station",9],["Anime o mimasu","アニメをみます","I watch anime",9]];
+const maxL=()=>{const n=L.findIndex((_,i)=>!S.done[i]);return n<0?L.length-1:n};
+const nz=x=>String(x).toLowerCase().replace(/[^a-z]/g,"").replace(/ou/g,"o").replace(/oo/g,"o").replace(/uu/g,"u");
+const mkBuild=s=>({kind:"build",s,tiles:shuf(s[0].split(" ")),w:null,pick:[]});
+function begin(qs,li){Q={qs,i:0,sc:0,li,sel:null,ch:null,x0:S.xp};render()}
+function startQuiz(pool,type,li){if(type==="build"){const p=SENT.filter(s=>s[3]<=maxL());if(!p.length)return toast("Finish your first lesson to unlock sentences.");return begin(shuf(p).slice(0,6).map(mkBuild),li)}
+if(pool.length<2)return toast("Learn a lesson first, then come back.");
+const qs=shuf(pool).slice(0,8).map((w,i)=>{const o=shuf(ALL.filter(x=>x.en!==w.en)).slice(0,3).map(x=>x.en);return{w,o:shuf([w.en,...o]),kind:type==="mix"?["mc","listen","type"][i%3]:type}});
+const ss=SENT.filter(s=>s[3]===li);if(type==="mix"&&ss.length)qs[qs.length-1]=mkBuild(shuf(ss)[0]);begin(qs,li)}
+function fin(ok,k){if(Q.sel!==null)return;Q.sel=ok?1:0;if(ok)Q.sc++;if(k)grade(k,ok);else{S.q[1]++;if(ok){S.q[0]++;S.xp+=15}S.days[today()]=(S.days[today()]||0)+1;save()}render()}
+function ans(n){const q=Q.qs[Q.i];if(Q.sel!==null)return;Q.ch=n;fin(q.o[n]===q.w.en,q.w.k)}
+function chkType(){const q=Q.qs[Q.i],v=($("#ti").value||"").trim();if(!v)return toast("Type your answer first.");fin(v===q.w.jp||nz(v)===nz(q.w.ro),q.w.k)}
+function tile(i){const q=Q.qs[Q.i];if(Q.sel===null&&!q.pick.includes(i)){q.pick.push(i);render()}}
+function undo(){Q.qs[Q.i].pick.pop();render()}
+function chkB(){const q=Q.qs[Q.i];fin(q.pick.map(i=>q.tiles[i]).join(" ")===q.s[0],null)}
+function nextQ(){Q.i++;Q.sel=null;Q.ch=null;if(Q.i>=Q.qs.length){const p=Q.sc/Q.qs.length;if(Q.li!=null&&p>=.6){if(!S.done[Q.li])S.xp+=30;S.done[Q.li]=today();save()}Q.xp=S.xp-Q.x0;Q.end=true}render()}
+function quizHTML(){if(Q.end){const p=Math.round(100*Q.sc/Q.qs.length),pass=Q.li!=null&&p>=60;
+return`<div class="card" style="text-align:center"><h2>${pass?"Lesson complete! 🎉":"Session complete"}</h2><p class="big">${Q.sc} / ${Q.qs.length}</p><p>+${Q.xp} XP · ${p>=80?"Excellent work.":p>=60?"Good job.":"Missed items come back sooner in Revision."}</p>${pass?`<p class="m">These words are now in your review schedule.</p>`:Q.li!=null?`<p class="m">You need 60% to finish this lesson. Review the words and try again.</p>`:""}<button class="b" onclick="go('home')">Continue</button></div>`}
+const q=Q.qs[Q.i],k=q.kind,w=q.w,fb=Q.sel!==null,ok=Q.sel===1;let b="";
+if(k==="build"){b=`<p>Build this sentence (romaji):</p><div class="big" style="font-size:1.3rem">${esc(q.s[2])}</div><div class="card" style="min-height:3.2rem">${q.pick.length?q.pick.map(i=>`<span class="tile">${esc(q.tiles[i])}</span>`).join(""):`<span class="m">Tap the words in order</span>`}</div>${fb?"":`<div>${q.tiles.map((t,i)=>q.pick.includes(i)?"":`<button class="g" onclick="tile(${i})">${esc(t)}</button>`).join(" ")}</div><div class="row" style="margin-top:.6rem"><button class="g" onclick="undo()">Undo</button><button class="b" ${q.pick.length===q.tiles.length?"":"disabled"} onclick="chkB()">Check</button></div>`}`}
+else if(k==="type"){b=`<p>Type this in romaji (or Japanese):</p><div class="big">${esc(w.en)}</div>${fb?"":`<div class="row" style="margin-top:.6rem"><input id="ti" autocomplete="off" style="flex:1;min-width:0" onkeydown="if(event.key==='Enter')chkType()"><button class="b" onclick="chkType()">Check</button></div>`}`}
+else{b=(k==="listen"?`<p>Listen, then choose the meaning.</p><button class="b" onclick="say(Q.qs[Q.i].w.jp)">🔊 Play</button>`:`<p>What does this mean?</p><div class="jp">${w.jp}</div><div class="m">${esc(w.ro)}</div>`)+q.o.map((o,i)=>`<button class="g opt" ${fb?"disabled":""} onclick="ans(${i})" style="${fb&&o===w.en?"border-color:var(--ok)":Q.ch===i?"border-color:var(--bad)":""}">${esc(o)}</button>`).join("")}
+const a=k==="build"?{jp:q.s[1],ro:q.s[0]}:w;
+return`<div class="card"><div class="bar" style="margin-bottom:.8rem"><i style="width:${100*Q.i/Q.qs.length}%"></i></div>${b}${fb?`<p class="${ok?"ok":"bad"}">${ok?"Correct! +"+(k==="build"?15:10)+" XP":"Not quite."} <span class="jp" style="font-size:1.1rem">${a.jp}</span> (${esc(a.ro)})${k!=="build"?" = "+esc(w.en):""}</p><div class="row"><button class="g" aria-label="Play audio" onclick="say(this.dataset.t)" data-t="${esc(a.jp)}">🔊</button><button class="b" onclick="nextQ()">${Q.i+1>=Q.qs.length?"Finish":"Next"}</button></div>`:""}</div>`}
+// ---------- Tutor (Gemini optional, local fallback) ----------
+function localTutor(t){const q=t.toLowerCase().trim(),r=ALL.concat(S.fp.map(p=>({...p}))).filter(w=>w.en.toLowerCase().includes(q)||w.ro.toLowerCase().includes(q)||w.jp.includes(q)).slice(0,5);
+return r.length?"Here is what I found:\n\n"+r.map(w=>`${w.jp}\nRomaji: ${w.ro}\nMeaning: ${w.en}`).join("\n\n"):"I could not find that in the built-in lessons. Try a single English word such as “thank you”, or try again when the AI tutor is online."}
+async function gem(){const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({level:S.lvl,learned:unlocked().map(w=>w.jp+" ("+w.ro+")"),messages:M.slice(-10).filter(m=>!m.err).map(m=>({role:m.r==="u"?"user":"model",text:m.t}))})});
+const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Server returned status "+r.status);return d.reply||"(No reply.)"}
+async function send(retry){const i=$("#ci");const t=retry?lastMsg:i.value.trim();if(!t)return toast("Type or speak something first.");lastMsg=t;
+if(!retry){M.push({r:"u",t});S.msgs++;S.days[today()]=(S.days[today()]||0)+1;save()}else M=M.filter(m=>!m.err);
+if(!AI){M.push({r:"e",t:localTutor(t)});return render()}
+M.push({r:"e",t:"E.V.A. is thinking…",err:1});render();
+try{const a=await gem();M=M.filter(m=>!m.err);M.push({r:"e",t:a});if(HF){const j=jpOf(a);j?say(j,lp):lp()}}catch(e){M=M.filter(m=>!m.err);M.push({r:"e",t:"Could not reach the tutor: "+e.message+". Check your connection and try again.",err:1,retry:1})}render()}
+// ---------- Video call ----------
+const AV=[{id:"sensei",n:"Sakura",d:"Teacher: corrects you gently",hair:"#6b3f52",top:"#5d7399",long:1,p:1.15,hi:["こんにちは！きょうは なにを れんしゅうしますか？","Konnichiwa! Kyou wa nani o renshuu shimasu ka?","Hello! What shall we practise today?"]},
+{id:"friend",n:"Haruto",d:"Friend: casual chat and anime",hair:"#2f3550",top:"#4f8a68",long:0,p:.8,hi:["やあ！げんき？","Yaa! Genki?","Hey! How are you?"]},
+{id:"staff",n:"Yuki",d:"Cafe staff: practise ordering",hair:"#8a5a32",top:"#b86a55",long:1,p:1.35,hi:["いらっしゃいませ！ごちゅうもんは？","Irasshaimase! Go-chuumon wa?","Welcome! What would you like to order?"]}];
+let C=null,CAM=null;
+const face=(a,cls)=>`<svg class="${cls}" viewBox="0 0 200 220" role="img" aria-label="${a.n}">${a.long?`<path d="M45 90Q40 200 70 195H130Q160 200 155 90Z" fill="${a.hair}"/>`:""}
+<path d="M30 220Q40 160 100 160T170 220Z" fill="${a.top}"/><rect x="88" y="135" width="24" height="35" fill="#efc7a8"/><ellipse cx="100" cy="95" rx="50" ry="57" fill="#f8d8bd"/>
+<path d="M48 100Q35 25 100 28Q168 25 152 100Q140 62 118 55Q95 80 48 100Z" fill="${a.hair}"/>
+<g fill="#2d3340"><ellipse cx="80" cy="100" rx="6" ry="9"/><ellipse cx="120" cy="100" rx="6" ry="9"/></g><g fill="#fff"><circle cx="82" cy="96" r="2.5"/><circle cx="122" cy="96" r="2.5"/></g>
+<ellipse class="mouth" cx="100" cy="129" rx="9" ry="8" fill="#a84e50"/></svg>`;
+function startCall(i){if(!AI)return toast("Add a Gemini key in Settings first.");C={a:AV[i],m:[],sub:null,en:false,busy:false,talk:false};
+if("speechSynthesis" in window)speechSynthesis.speak(new SpeechSynthesisUtterance(""));
+const[jp,romaji,en]=C.a.hi;reply({jp,romaji,en});render()}
+function reply(d){const c=C;c.sub=d;c.busy=false;c.m.push({role:"model",text:d.jp});render();
+if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(d.jp);u.lang="ja-JP";u.rate=slow?.6:.9;u.pitch=c.a.p;
+const vo=speechSynthesis.getVoices().find(x=>x.lang.startsWith("ja"));if(vo)u.voice=vo;
+const set=t=>{if(C!==c)return;c.talk=t;const f=$(".stage>svg");if(f)f.classList.toggle("talk",t)};
+u.onstart=()=>set(true);u.onend=u.onerror=()=>set(false);c.u=u;speechSynthesis.speak(u)}
+async function callSend(text){const c=C;if(!c||c.busy)return;const t=(text||$("#vi").value).trim();if(!t)return toast("Type or speak something first.");
+c.m.push({role:"user",text:t});c.busy=true;c.said=t;render();
+try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({role:c.a.id,level:S.lvl,learned:unlocked().map(w=>w.ro),messages:c.m.slice(-9)})});
+const d=await r.json().catch(()=>({}));if(!r.ok||!d.jp)throw new Error(d.error||"No reply");if(C!==c)return;S.msgs++;S.days[today()]=(S.days[today()]||0)+1;save();reply(d)}
+catch(e){if(C!==c)return;c.busy=false;c.m.pop();toast(e.message);render()}}
+function mic(){try{speechSynthesis.cancel()}catch(e){}const c=C;hear(t=>{if(C===c)callSend(t)})}
+async function cam(){if(CAM){CAM.getTracks().forEach(t=>t.stop());CAM=null;return render()}
+const c=C;try{const s=await navigator.mediaDevices.getUserMedia({video:true});if(C!==c)return s.getTracks().forEach(t=>t.stop());CAM=s;render()}catch(e){toast("Camera is not available.")}}
+function endCall(){C=null;if(CAM){CAM.getTracks().forEach(t=>t.stop());CAM=null}try{speechSynthesis.cancel()}catch(e){}}
+function callHTML(){if(!C)return`<h2>Video call</h2><p class="m">Choose who to speak Japanese with.</p><div class="grid">${AV.map((a,i)=>`<div class="card" style="text-align:center">${face(a,"face")}<h3>${a.n}</h3><p class="m">${a.d}</p><button class="b" onclick="startCall(${i})">Call ${a.n}</button></div>`).join("")}</div>`;
+const d=C.sub;return`<div class="call"><div class="stage">${face(C.a,C.talk?"talk":"")}${CAM?`<video id="me" autoplay muted playsinline></video>`:""}</div><div class="side">
+<div class="card sub" aria-live="polite">${C.busy?`<p class="m">You: ${esc(C.said)}<br>${C.a.n} is thinking…</p>`:`<div style="font-size:1.25rem">${esc(d.romaji)}</div><div class="m">${esc(d.jp)}</div>${C.en?`<div>${esc(d.en)}</div>`:""}`}</div>
+<div class="row"><button class="b" onclick="mic()">🎤 Speak</button><button class="g" onclick="C.en=!C.en;render()">${C.en?"Hide":"Show"} English</button><button class="g" onclick="say(C.sub.jp)">Replay</button><button class="g" onclick="cam()">${CAM?"Camera off":"Camera on"}</button><button class="g bad" onclick="endCall();render()">End call</button></div>
+<div class="row" style="margin-top:.6rem"><input id="vi" style="flex:1;min-width:0" placeholder="Or type here" onkeydown="if(event.key==='Enter')callSend()"><button class="g" onclick="callSend()">Send</button></div></div></div>`}
+async function saveKey(){const k=$("#gk").value.trim(),p=$("#gp").value;if(!k||!p)return toast("Enter both the key and the password.");
+try{const r=await fetch("/api/key",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:k,password:p})});
+const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Could not save (status "+r.status+").");AI=true;$("#gk").value=$("#gp").value="";toast("Key saved for everyone.")}catch(e){toast(e.message)}}
+// ---------- Views ----------
+const V={
+call:callHTML,
+kana(){if(KQ)return kqHTML();const st=kset();return`<h2>Kana & Kanji</h2><div class="row">${[["hira","Hiragana"],["kata","Katakana"],["kanji","Kanji"]].map(([k,n])=>`<button class="${KS===k?"b":"g"}" onclick="KS='${k}';render()">${n}</button>`).join("")}<button class="g" onclick="kq()">Quiz me</button></div><p class="m">Tap a character to hear it.${KS==="kanji"?" Readings are on’yomi / kun’yomi in romaji. Voices may choose one reading.":""}</p><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(${KS==="kanji"?150:80}px,1fr))">${st.map(x=>`<button class="g" onclick="say(this.dataset.t)" data-t="${x.c}" style="padding:.6rem"><div class="jp" style="font-size:1.8rem">${x.c}</div><div class="m">${esc(KS==="kanji"?x.r+" · "+x.m:x.r)}</div></button>`).join("")}</div>`},
+
+home(){const n=L.findIndex((_,i)=>!S.done[i]),d=Object.keys(S.done).length,t=S.days[today()]||0,du=due().length;
+return`<div class="card"><h2>${d?"Welcome back":"Welcome"}</h2><p>${n<0?"You have finished every lesson so far. Keep your words fresh with revision.":`Your next lesson: <b>${L[n].t}</b>. ${L[n].g}.`}</p>
+<div class="row">${n>=0?`<button class="b" onclick="curLesson=${n};go2('learn')">Start lesson</button>`:""}<button class="g" onclick="go('speak')">Talk with E.V.A.</button></div></div>
+<div class="grid"><div class="card"><div class="m">Lessons done</div><div class="big">${d} / ${L.length}</div><div class="bar"><i style="width:${100*d/L.length}%"></i></div></div>
+<div class="card"><div class="m">Level ${1+Math.floor(S.xp/100)}</div><div class="big">${S.xp} XP</div><div class="bar"><i style="width:${S.xp%100}%"></i></div></div><div class="card"><div class="m">Day streak</div><div class="big">🔥 ${streak()}</div></div>
+<div class="card"><div class="m">Today’s goal</div><div class="big">${Math.min(t,S.goal)} / ${S.goal}</div><div class="bar"><i style="width:${Math.min(100,100*t/S.goal)}%"></i></div></div>
+<div class="card"><div class="m">Words due for review</div><div class="big">${du}</div>${du?`<button class="g" onclick="startQuiz(due(),'mc')">Review now</button>`:""}</div></div>
+<p class="m">Honest note: this version has ${L.length} lessons and ${ALL.length} words. Steady daily practice builds real progress, but no app can promise fluency in 90 days.</p>`},
+learn(){if(curLesson!=null){const l=L[curLesson];return`<button class="g" onclick="curLesson=null;render()">← All lessons</button><div class="card"><h2>${l.t}</h2><p>${l.g}.</p><label class="m"><input type="checkbox" ${slow?"checked":""} onchange="slow=this.checked"> Slow audio</label></div>
+${ALL.filter(w=>w.li===curLesson).map(w=>`<div class="card row sp"><div><div class="jp">${w.jp}</div><div>${esc(w.ro)}</div><div class="m">${esc(w.en)}</div></div><div class="row">${sp(w.jp)}<button class="g" aria-label="Bookmark" onclick="bm('${w.k}')">${S.bm.includes(w.k)?"★":"☆"}</button></div></div>`).join("")}
+<button class="b" onclick="startQuiz(ALL.filter(w=>w.li===curLesson),'mix',curLesson)">Take the lesson quiz</button>`}
+return`<h2>Lessons</h2>`+L.map((l,i)=>`<div class="card row sp"><div><b>${l.t}</b><div class="m">${l.g} · ${l.w.length} words</div></div><button class="${S.done[i]?"g":"b"}" onclick="curLesson=${i};render()">${S.done[i]?"Review ✓":"Open"}</button></div>`).join("")},
+speak(){return`<h2>Speak with E.V.A.</h2><p class="m">${AI?"Eva is online. Ask her anything, in English or Japanese.":"Basic mode: I can look up phrases from your lessons. The AI tutor is not available right now."}</p>
+<div class="card" style="min-height:160px">${M.length?M.map(m=>`<div class="msg ${m.r}">${esc(m.t)}${jpOf(m.t)?`<br><button class="g" aria-label="Play audio" onclick="say(this.dataset.t)" data-t="${esc(jpOf(m.t))}">🔊 Play</button>`:""}${m.retry?`<br><button class="g" onclick="send(1)">Retry</button>`:""}</div>`).join(""):`<p class="m">Try “thank you”, “where”, or ask about any phrase.</p>`}</div>
+<div class="row" style="margin-bottom:.5rem"><button class="g" onclick="hf()">${HF?"⏹ Stop hands-free":"🎧 Hands-free talk"}</button></div><div class="row"><input id="ci" style="flex:1;min-width:0" placeholder="Type in English, romaji or Japanese" onkeydown="if(event.key==='Enter')send()"><button class="g" aria-label="Speak" onclick="hear(t=>{$('#ci').value=t})">🎤</button><button class="b" onclick="send()">Send</button></div>
+<div class="m" style="margin-top:.5rem">Speech recognition tells you what the browser heard. It does not score your pronunciation.</div>`},
+practice(){if(Rp)return repHTML();const u=unlocked();return`<h2>Practice</h2><div class="grid">
+<div class="card"><b>Quick quiz</b><p class="m">Read the Japanese, pick the meaning.</p><button class="b" onclick="startQuiz(unlocked(),'mc')">Start</button></div>
+<div class="card"><b>Listen</b><p class="m">Hear a phrase, pick the meaning.</p><button class="b" onclick="startQuiz(unlocked(),'listen')">Start</button></div>
+<div class="card"><b>Listen and repeat</b><p class="m">Say it aloud (or type it).</p><button class="b" onclick="rep()">Start</button></div>
+<div class="card"><b>Type it</b><p class="m">Recall the romaji from the English.</p><button class="b" onclick="startQuiz(unlocked(),'type')">Start</button></div><div class="card"><b>Build sentences</b><p class="m">Put words in order to make a sentence.</p><button class="b" onclick="startQuiz(null,'build')">Start</button></div><div class="card"><b>Revision</b><p class="m">${due().length} words due.</p><button class="b" onclick="due().length?startQuiz(due(),'mc'):toast('Nothing due yet. Finish a lesson first.')">Start</button></div></div>`},
+vocab(){return`<h2>Vocabulary</h2><div class="row"><input id="vs" placeholder="Search" oninput="vlist()"><label class="m"><input type="checkbox" id="vb" onchange="vlist()"> Bookmarked only</label></div><div id="vl"></div>`},
+friend(){const w=F.w;return`<h2>Friend mode</h2><p class="m">Local practice on this device only: no accounts, no online messaging. Take turns on one screen.</p>
+<div class="card"><div class="row"><input value="${esc(F.n[0])}" onchange="F.n[0]=this.value||'Me'" aria-label="Player one"><input value="${esc(F.n[1])}" onchange="F.n[1]=this.value||'Friend'" aria-label="Player two"></div>
+<p class="m">${esc(F.n[0])}: ${F.sc[0]} · ${esc(F.n[1])}: ${F.sc[1]}</p>
+${w?`<h3>${esc(F.n[F.t])}, say this in Japanese:</h3><div class="big">${esc(w.en)}</div>${F.show?`<div class="jp">${w.jp}</div><div>${esc(w.ro)}</div>${sp(w.jp)}<div class="row" style="margin-top:.6rem"><button class="b" onclick="fs(1)">Got it</button><button class="g" onclick="fs(0)">Missed</button></div>`:`<button class="b" onclick="F.show=true;render()">Show answer</button>`}`:`<button class="b" onclick="fn()">Start round</button>`}</div>
+<div class="card"><h3>Our phrasebook</h3><div class="row"><input id="pj" placeholder="Japanese"><input id="pr" placeholder="Romaji"><input id="pe" placeholder="English"><button class="b" onclick="addp()">Add</button></div>
+${S.fp.length?S.fp.map(p=>`<p><span class="jp" style="font-size:1.1rem">${esc(p.jp)}</span> · ${esc(p.ro)} · ${esc(p.en)} ${p.jp?sp(p.jp):""}</p>`).join(""):`<p class="m">No shared phrases yet. Add your first one above.</p>`}</div>`},
+progress(){const d=Object.keys(S.done).length,acc=S.q[1]?Math.round(100*S.q[0]/S.q[1]):null,cells=[];for(let i=27;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const c=S.days[dk(x)]||0;cells.push(`<i title="${dk(x)}: ${c}" style="${c?"background:var(--acc);opacity:"+Math.min(1,.35+c/S.goal):""}"></i>`)}
+const weak=Object.entries(S.miss).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k])=>ALL.find(w=>w.k===k)).filter(Boolean);
+return`<h2>Progress</h2><div class="grid"><div class="card"><div class="m">Lessons</div><div class="big">${d} / ${L.length}</div></div><div class="card"><div class="m">Quiz accuracy</div><div class="big">${acc==null?"–":acc+"%"}</div><div class="m">${S.q[1]} answers</div></div><div class="card"><div class="m">Words in review</div><div class="big">${Object.keys(S.srs).length}</div></div><div class="card"><div class="m">Messages to E.V.A.</div><div class="big">${S.msgs}</div></div></div>
+<div class="card"><b>Last 4 weeks</b><div class="cal" style="margin-top:.6rem;grid-template-columns:repeat(14,1fr)">${cells.join("")}</div></div>
+<div class="card"><b>Needs revision</b>${weak.length?weak.map(w=>`<p>${w.jp} · ${esc(w.ro)} · ${esc(w.en)}</p>`).join(""):`<p class="m">Nothing yet. Missed words will appear here.</p>`}</div>`},
+settings(){return`<h2>Settings</h2><div class="card"><label>Daily goal (answers + messages)<br><select onchange="S.goal=+this.value;save()">${[5,10,20,40].map(n=>`<option ${S.goal===n?"selected":""}>${n}</option>`).join("")}</select></label></div>
+<div class="card"><label>Level<br><select onchange="S.lvl=this.value;save()">${["Beginner","Intermediate","Advanced"].map(n=>`<option ${S.lvl===n?"selected":""}>${n}</option>`).join("")}</select></label></div>
+<div class="card"><b>AI tutor key (site owner only)</b><p class="m">Add it once and it works for every visitor.</p><div class="row"><input id="gk" type="password" placeholder="Gemini API key" autocomplete="off"><input id="gp" type="password" placeholder="Password" autocomplete="off"><button class="b" onclick="saveKey()">Save key</button></div></div>
+<div class="card"><b>About your progress</b><p class="m">Progress is saved in this browser on this device only. Clearing browser data erases it.</p></div>
+<div class="card"><button class="g" onclick="if(confirm('Erase all progress on this device?')){localStorage.removeItem('eva');location.reload()}">Reset all progress</button></div>`}};
+// ---------- Kana, kanji, hands-free ----------
+const HR="あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん".split(""),RM="a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n".split(" "),KT=HR.map(c=>String.fromCharCode(c.charCodeAt(0)+96));
+const KJ=[["日","nichi / hi","day, sun"],["月","getsu / tsuki","month, moon"],["火","ka / hi","fire"],["水","sui / mizu","water"],["木","moku / ki","tree"],["金","kin / kane","gold, money"],["土","do / tsuchi","earth, soil"],["人","jin / hito","person"],["大","dai / ookii","big"],["小","shou / chiisai","small"],["山","san / yama","mountain"],["川","sen / kawa","river"],["口","kou / kuchi","mouth"],["目","moku / me","eye"],["学","gaku / mana(bu)","study"],["生","sei / i(kiru)","life, birth"],["先","sen / saki","ahead, previous"],["本","hon","book, origin"],["上","jou / ue","above"],["下","ka / shita","below"],["中","chuu / naka","middle, inside"],["一","ichi","one"],["二","ni","two"],["三","san","three"],["食","shoku / ta(beru)","eat"],["飲","in / no(mu)","drink"],["見","ken / mi(ru)","see"],["行","kou / i(ku)","go"],["来","rai / ku(ru)","come"],["語","go","language"]];
+const kset=()=>KS==="hira"?HR.map((c,i)=>({c,r:RM[i],m:RM[i]})):KS==="kata"?KT.map((c,i)=>({c,r:RM[i],m:RM[i]})):KJ.map(([c,r,m])=>({c,r,m}));
+const kans=x=>KS==="kanji"?x.m:x.r,jpOf=t=>(String(t).match(/^JP:\s*(.+)$/m)||[])[1]||"";
+function kq(){const st=kset();KQ={qs:shuf(st).slice(0,10).map(x=>({x,o:shuf([kans(x),...shuf(st.filter(y=>kans(y)!==kans(x))).slice(0,3).map(kans)])})),i:0,sc:0,sel:null};render()}
+function kqa(n){if(KQ.sel!==null)return;const q=KQ.qs[KQ.i],ok=q.o[n]===kans(q.x);KQ.sel=n;if(ok){KQ.sc++;S.xp+=5}S.q[1]++;if(ok)S.q[0]++;S.days[today()]=(S.days[today()]||0)+1;save();render()}
+function kqn(){KQ.i++;KQ.sel=null;if(KQ.i>=KQ.qs.length)KQ.end=true;render()}
+function kqHTML(){if(KQ.end)return`<div class="card" style="text-align:center"><h2>Nice work</h2><p class="big">${KQ.sc} / ${KQ.qs.length}</p><button class="b" onclick="KQ=null;render()">Back to the chart</button></div>`;
+const q=KQ.qs[KQ.i],fb=KQ.sel!==null;return`<div class="card"><div class="bar" style="margin-bottom:.8rem"><i style="width:${100*KQ.i/KQ.qs.length}%"></i></div><p>${KS==="kanji"?"What does this kanji mean?":"What is the sound?"}</p><div class="jp" style="font-size:3rem">${q.x.c}</div>${q.o.map((o,i)=>`<button class="g opt" ${fb?"disabled":""} onclick="kqa(${i})" style="${fb&&o===kans(q.x)?"border-color:var(--ok)":KQ.sel===i?"border-color:var(--bad)":""}">${esc(o)}</button>`).join("")}${fb?`<div class="row"><button class="g" aria-label="Play audio" onclick="say(this.dataset.t)" data-t="${q.x.c}">🔊</button><button class="b" onclick="kqn()">${KQ.i+1>=KQ.qs.length?"Finish":"Next"}</button></div>`:""}</div>`}
+function lp(){if(HF)hear(t=>{$("#ci").value=t;send()})}
+function hf(){if(!AI)return toast("Hands-free talk needs the AI tutor. Add a Gemini key in Settings.");HF=!HF;if(HF)lp();else{try{speechSynthesis.cancel()}catch(e){}}render()}
+// ---------- Actions ----------
+function go2(x){v=x;render()}
+function bm(k){S.bm=S.bm.includes(k)?S.bm.filter(x=>x!==k):[...S.bm,k];save();render()}
+function vlist(){const q=($("#vs")||{value:""}).value.toLowerCase(),b=$("#vb")&&$("#vb").checked,uk=new Set(unlocked().map(w=>w.k));
+const r=ALL.filter(w=>(!q||w.en.toLowerCase().includes(q)||w.ro.toLowerCase().includes(q)||w.jp.includes(q))&&(!b||S.bm.includes(w.k)));
+$("#vl").innerHTML=r.length?r.map(w=>{const s=S.srs[w.k],st=!s?"New":s.box>=4?"Mastered":"Learning";return`<div class="card row sp"><div><span class="jp">${w.jp}</span> <span>${esc(w.ro)}</span><div class="m">${esc(w.en)} · ${L[w.li].t} · ${st}</div></div><div class="row">${sp(w.jp)}<button class="g" aria-label="Bookmark" onclick="bm('${w.k}')">${S.bm.includes(w.k)?"★":"☆"}</button></div></div>`}).join(""):`<p class="m">No matches. Try a different word.</p>`}
+function rep(){Rp={w:shuf(unlocked())[0],res:""};render()}
+function repHTML(){const w=Rp.w;return`<h2>Listen and repeat</h2><div class="card"><div class="jp">${w.jp}</div><div>${esc(w.ro)}</div><div class="m">${esc(w.en)}</div><div class="row" style="margin:.7rem 0"><button class="b" onclick="say('${w.jp}')">🔊 Listen</button><button class="g" onclick="hear(t=>{const n=s=>s.replace(/[\\s。、？?！!]/g,'');Rp.res=n(t).includes(n(w.jp.replace('〜','')))?'ok|Recognized as “'+t+'”. Nice match.':'no|I heard “'+t+'”. Try again, slowly.';S.days[today()]=(S.days[today()]||0)+1;save();render()})">🎤 Repeat</button><button class="g" onclick="rep()">Next phrase</button></div>
+${Rp.res?`<p class="${Rp.res.startsWith('ok')?'ok':'bad'}">${esc(Rp.res.slice(3))}</p>`:""}<p class="m">This checks whether the browser recognized the words, not how accurate your pronunciation is.</p></div>`}
+function fn(){F.w=shuf(unlocked())[0];F.show=false;render()}
+function fs(ok){if(ok)F.sc[F.t]++;F.t=1-F.t;fn()}
+function addp(){const j=$("#pj").value.trim(),r=$("#pr").value.trim(),e=$("#pe").value.trim();if(!e||!(j||r))return toast("Add the English meaning plus Japanese or romaji.");S.fp.push({jp:j,ro:r,en:e});save();render()}
+function render(){$("#nav").innerHTML=tabs.map(([k,n])=>`<button class="${v===k?"on":""}" onclick="go('${k}')">${n}</button>`).join("");
+$("#main").dataset.v=Q||KQ?"quiz":v;$("#main").innerHTML=Q?quizHTML():V[v]();if(v==="vocab"&&!Q)vlist();if(CAM&&$("#me"))$("#me").srcObject=CAM;if(v==="speak"&&!Q){const i=$("#ci");if(i&&M.length)i.focus()}}
+if("speechSynthesis" in window)speechSynthesis.getVoices();
+render();
+</script></body></html>

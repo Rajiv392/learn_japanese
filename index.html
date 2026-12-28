@@ -36,6 +36,29 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--card);borde
 .big{font-size:1.8rem;font-family:Georgia,serif}.tile{display:inline-block;padding:.35rem .7rem;border:1px solid var(--line);border-radius:10px;background:var(--soft);margin:.15rem}
 #tst{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.5rem 1rem;border-radius:99px;display:none;font-size:.9rem}
 @media (prefers-reduced-motion:no-preference){.orb.talk{animation:p 1s ease-in-out infinite}@keyframes p{50%{transform:scale(1.15)}}}
+.stage{position:relative;background:linear-gradient(#cfd9ea,#eee6da);border-radius:16px;overflow:hidden;height:min(52vh,420px)}
+.stage>svg{width:100%;height:100%}.stage video{position:absolute;right:8px;top:8px;width:28%;max-width:170px;border-radius:10px;transform:scaleX(-1)}
+.sub{text-align:center;min-height:6rem}.mouth{transform-box:fill-box;transform-origin:center;transform:scaleY(.25)}
+.talk .mouth{animation:m .28s ease-in-out infinite alternate}@keyframes m{to{transform:scaleY(1)}}
+.face{width:110px;height:110px}
+main[data-v=quiz]{max-width:760px}
+@media (min-width:900px){
+body{display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh;min-height:100dvh}
+header{grid-column:1;grid-row:1;margin:0;max-width:none;padding:1.2rem 1rem;align-items:flex-start;border-right:1px solid var(--line)}
+nav{grid-column:1;grid-row:2;flex-direction:column;margin:0;max-width:none;padding:.4rem .8rem;border-right:1px solid var(--line);overflow:visible;position:sticky;top:0;align-self:start}
+nav button{text-align:left;border-radius:10px}
+main{grid-column:2;grid-row:1/3;width:100%;max-width:1600px;margin:0 auto;padding:1.5rem clamp(1.2rem,3vw,3rem)}
+.grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.orb{flex:none}nav{height:100%}
+main[data-v=learn],main[data-v=settings],main[data-v=progress],main[data-v=friend],#vl{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:0 1rem;align-content:start}
+main[data-v=learn]>:not(.row.sp),main[data-v=settings]>h2,main[data-v=progress]>h2,main[data-v=progress]>.grid,main[data-v=friend]>h2,main[data-v=friend]>p{grid-column:1/-1}
+main[data-v=learn]>button{justify-self:start}
+main[data-v=speak]{display:flex;flex-direction:column;height:100dvh}
+main[data-v=speak]>.card{flex:1;overflow-y:auto}
+.call{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:1rem;height:calc(100dvh - 3rem)}
+.call .stage{height:100%;min-height:360px}
+.side{display:flex;flex-direction:column;min-height:0}
+.side .sub{flex:1;display:flex;flex-direction:column;justify-content:center;font-size:1.15rem;overflow-y:auto;margin-top:0}
+}
 </style></head><body>
 <header><div class="orb" id="orb"></div><div><h1 style="margin:0;font-size:1.3rem">E.V.A. Japanese</h1><div class="m">Learn to speak, one small step a day</div></div></header>
 <nav id="nav"></nav><main id="main"></main><div id="tst" role="status"></div>
@@ -82,8 +105,8 @@ function grade(k,ok){const s=S.srs[k]||{box:0},iv=[0,1,2,4,8,16];s.box=ok?Math.m
 if(!ok)S.miss[k]=(S.miss[k]||0)+1;S.q[1]++;if(ok){S.q[0]++;S.xp+=10}S.days[today()]=(S.days[today()]||0)+1;save()}
 // ---------- State ----------
 let v="home",curLesson=null,KQ=null,KS="hira",HF=false,Q=null,Rp=null,M=[],lastMsg=null,F={t:0,sc:[0,0],w:null,show:false,n:["Me","Friend"]};
-const tabs=[["home","Home"],["learn","Learn"],["kana","Kana & Kanji"],["speak","Speak with E.V.A."],["practice","Practice"],["vocab","Vocabulary"],["friend","Friend mode"],["progress","Progress"],["settings","Settings"]];
-const go=x=>{v=x;KQ=null;curLesson=null;Q=null;Rp=null;render()};
+const tabs=[["home","Home"],["learn","Learn"],["kana","Kana & Kanji"],["speak","Speak with E.V.A."],["call","Video call"],["practice","Practice"],["vocab","Vocabulary"],["friend","Friend mode"],["progress","Progress"],["settings","Settings"]];
+const go=x=>{if(v==="call")endCall();v=x;KQ=null;curLesson=null;Q=null;Rp=null;render()};
 const sp=(t)=>`<button class="g" aria-label="Play audio" onclick="say(this.dataset.t)" data-t="${esc(t)}">🔊</button>`;
 // ---------- Quiz engine ----------
 const SENT=[["Watashi wa gakusei desu","わたしはがくせいです","I am a student",1],["Kyou wa getsuyoubi desu","きょうはげつようびです","Today is Monday",4],["Ocha o kudasai","おちゃをください","Please give me tea",5],["Mizu o nomimasu","みずをのみます","I drink water",5],["Gohan o tabemasu","ごはんをたべます","I eat a meal",5],["Anime ga suki desu","アニメがすきです","I like anime",6],["Eki wa doko desu ka","えきはどこですか","Where is the station?",7],["Toire wa doko desu ka","トイレはどこですか","Where is the toilet?",7],["Kore wa ikura desu ka","これはいくらですか","How much is this?",8],["Menyuu o onegaishimasu","メニューをおねがいします","The menu, please",8],["Eki ni ikimasu","えきにいきます","I go to the station",9],["Anime o mimasu","アニメをみます","I watch anime",9]];
@@ -120,8 +143,44 @@ if(!retry){M.push({r:"u",t});S.msgs++;S.days[today()]=(S.days[today()]||0)+1;sav
 if(!AI){M.push({r:"e",t:localTutor(t)});return render()}
 M.push({r:"e",t:"E.V.A. is thinking…",err:1});render();
 try{const a=await gem();M=M.filter(m=>!m.err);M.push({r:"e",t:a});if(HF){const j=jpOf(a);j?say(j,lp):lp()}}catch(e){M=M.filter(m=>!m.err);M.push({r:"e",t:"Could not reach the tutor: "+e.message+". Check your connection and try again.",err:1,retry:1})}render()}
+// ---------- Video call ----------
+const AV=[{id:"sensei",n:"Sakura",d:"Teacher: corrects you gently",hair:"#6b3f52",top:"#5d7399",long:1,p:1.15,hi:["こんにちは！きょうは なにを れんしゅうしますか？","Konnichiwa! Kyou wa nani o renshuu shimasu ka?","Hello! What shall we practise today?"]},
+{id:"friend",n:"Haruto",d:"Friend: casual chat and anime",hair:"#2f3550",top:"#4f8a68",long:0,p:.8,hi:["やあ！げんき？","Yaa! Genki?","Hey! How are you?"]},
+{id:"staff",n:"Yuki",d:"Cafe staff: practise ordering",hair:"#8a5a32",top:"#b86a55",long:1,p:1.35,hi:["いらっしゃいませ！ごちゅうもんは？","Irasshaimase! Go-chuumon wa?","Welcome! What would you like to order?"]}];
+let C=null,CAM=null;
+const face=(a,cls)=>`<svg class="${cls}" viewBox="0 0 200 220" role="img" aria-label="${a.n}">${a.long?`<path d="M45 90Q40 200 70 195H130Q160 200 155 90Z" fill="${a.hair}"/>`:""}
+<path d="M30 220Q40 160 100 160T170 220Z" fill="${a.top}"/><rect x="88" y="135" width="24" height="35" fill="#efc7a8"/><ellipse cx="100" cy="95" rx="50" ry="57" fill="#f8d8bd"/>
+<path d="M48 100Q35 25 100 28Q168 25 152 100Q140 62 118 55Q95 80 48 100Z" fill="${a.hair}"/>
+<g fill="#2d3340"><ellipse cx="80" cy="100" rx="6" ry="9"/><ellipse cx="120" cy="100" rx="6" ry="9"/></g><g fill="#fff"><circle cx="82" cy="96" r="2.5"/><circle cx="122" cy="96" r="2.5"/></g>
+<ellipse class="mouth" cx="100" cy="129" rx="9" ry="8" fill="#a84e50"/></svg>`;
+function startCall(i){if(!AI)return toast("Add a Gemini key in Settings first.");C={a:AV[i],m:[],sub:null,en:false,busy:false,talk:false};
+if("speechSynthesis" in window)speechSynthesis.speak(new SpeechSynthesisUtterance(""));
+const[jp,romaji,en]=C.a.hi;reply({jp,romaji,en});render()}
+function reply(d){const c=C;c.sub=d;c.busy=false;c.m.push({role:"model",text:d.jp});render();
+if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(d.jp);u.lang="ja-JP";u.rate=slow?.6:.9;u.pitch=c.a.p;
+const vo=speechSynthesis.getVoices().find(x=>x.lang.startsWith("ja"));if(vo)u.voice=vo;
+const set=t=>{if(C!==c)return;c.talk=t;const f=$(".stage>svg");if(f)f.classList.toggle("talk",t)};
+u.onstart=()=>set(true);u.onend=u.onerror=()=>set(false);c.u=u;speechSynthesis.speak(u)}
+async function callSend(text){const c=C;if(!c||c.busy)return;const t=(text||$("#vi").value).trim();if(!t)return toast("Type or speak something first.");
+c.m.push({role:"user",text:t});c.busy=true;c.said=t;render();
+try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({role:c.a.id,level:S.lvl,learned:unlocked().map(w=>w.ro),messages:c.m.slice(-9)})});
+const d=await r.json().catch(()=>({}));if(!r.ok||!d.jp)throw new Error(d.error||"No reply");if(C!==c)return;S.msgs++;S.days[today()]=(S.days[today()]||0)+1;save();reply(d)}
+catch(e){if(C!==c)return;c.busy=false;c.m.pop();toast(e.message);render()}}
+function mic(){try{speechSynthesis.cancel()}catch(e){}const c=C;hear(t=>{if(C===c)callSend(t)})}
+async function cam(){if(CAM){CAM.getTracks().forEach(t=>t.stop());CAM=null;return render()}
+const c=C;try{const s=await navigator.mediaDevices.getUserMedia({video:true});if(C!==c)return s.getTracks().forEach(t=>t.stop());CAM=s;render()}catch(e){toast("Camera is not available.")}}
+function endCall(){C=null;if(CAM){CAM.getTracks().forEach(t=>t.stop());CAM=null}try{speechSynthesis.cancel()}catch(e){}}
+function callHTML(){if(!C)return`<h2>Video call</h2><p class="m">Choose who to speak Japanese with.</p><div class="grid">${AV.map((a,i)=>`<div class="card" style="text-align:center">${face(a,"face")}<h3>${a.n}</h3><p class="m">${a.d}</p><button class="b" onclick="startCall(${i})">Call ${a.n}</button></div>`).join("")}</div>`;
+const d=C.sub;return`<div class="call"><div class="stage">${face(C.a,C.talk?"talk":"")}${CAM?`<video id="me" autoplay muted playsinline></video>`:""}</div><div class="side">
+<div class="card sub" aria-live="polite">${C.busy?`<p class="m">You: ${esc(C.said)}<br>${C.a.n} is thinking…</p>`:`<div style="font-size:1.25rem">${esc(d.romaji)}</div><div class="m">${esc(d.jp)}</div>${C.en?`<div>${esc(d.en)}</div>`:""}`}</div>
+<div class="row"><button class="b" onclick="mic()">🎤 Speak</button><button class="g" onclick="C.en=!C.en;render()">${C.en?"Hide":"Show"} English</button><button class="g" onclick="say(C.sub.jp)">Replay</button><button class="g" onclick="cam()">${CAM?"Camera off":"Camera on"}</button><button class="g bad" onclick="endCall();render()">End call</button></div>
+<div class="row" style="margin-top:.6rem"><input id="vi" style="flex:1;min-width:0" placeholder="Or type here" onkeydown="if(event.key==='Enter')callSend()"><button class="g" onclick="callSend()">Send</button></div></div></div>`}
+async function saveKey(){const k=$("#gk").value.trim(),p=$("#gp").value;if(!k||!p)return toast("Enter both the key and the password.");
+try{const r=await fetch("/api/key",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:k,password:p})});
+const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Could not save (status "+r.status+").");AI=true;$("#gk").value=$("#gp").value="";toast("Key saved for everyone.")}catch(e){toast(e.message)}}
 // ---------- Views ----------
 const V={
+call:callHTML,
 kana(){if(KQ)return kqHTML();const st=kset();return`<h2>Kana & Kanji</h2><div class="row">${[["hira","Hiragana"],["kata","Katakana"],["kanji","Kanji"]].map(([k,n])=>`<button class="${KS===k?"b":"g"}" onclick="KS='${k}';render()">${n}</button>`).join("")}<button class="g" onclick="kq()">Quiz me</button></div><p class="m">Tap a character to hear it.${KS==="kanji"?" Readings are on’yomi / kun’yomi in romaji. Voices may choose one reading.":""}</p><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(${KS==="kanji"?150:80}px,1fr))">${st.map(x=>`<button class="g" onclick="say(this.dataset.t)" data-t="${x.c}" style="padding:.6rem"><div class="jp" style="font-size:1.8rem">${x.c}</div><div class="m">${esc(KS==="kanji"?x.r+" · "+x.m:x.r)}</div></button>`).join("")}</div>`},
 
 home(){const n=L.findIndex((_,i)=>!S.done[i]),d=Object.keys(S.done).length,t=S.days[today()]||0,du=due().length;
@@ -159,6 +218,7 @@ return`<h2>Progress</h2><div class="grid"><div class="card"><div class="m">Lesso
 <div class="card"><b>Needs revision</b>${weak.length?weak.map(w=>`<p>${w.jp} · ${esc(w.ro)} · ${esc(w.en)}</p>`).join(""):`<p class="m">Nothing yet. Missed words will appear here.</p>`}</div>`},
 settings(){return`<h2>Settings</h2><div class="card"><label>Daily goal (answers + messages)<br><select onchange="S.goal=+this.value;save()">${[5,10,20,40].map(n=>`<option ${S.goal===n?"selected":""}>${n}</option>`).join("")}</select></label></div>
 <div class="card"><label>Level<br><select onchange="S.lvl=this.value;save()">${["Beginner","Intermediate","Advanced"].map(n=>`<option ${S.lvl===n?"selected":""}>${n}</option>`).join("")}</select></label></div>
+<div class="card"><b>AI tutor key (site owner only)</b><p class="m">Add it once and it works for every visitor.</p><div class="row"><input id="gk" type="password" placeholder="Gemini API key" autocomplete="off"><input id="gp" type="password" placeholder="Password" autocomplete="off"><button class="b" onclick="saveKey()">Save key</button></div></div>
 <div class="card"><b>About your progress</b><p class="m">Progress is saved in this browser on this device only. Clearing browser data erases it.</p></div>
 <div class="card"><button class="g" onclick="if(confirm('Erase all progress on this device?')){localStorage.removeItem('eva');location.reload()}">Reset all progress</button></div>`}};
 // ---------- Kana, kanji, hands-free ----------
@@ -186,7 +246,7 @@ function fn(){F.w=shuf(unlocked())[0];F.show=false;render()}
 function fs(ok){if(ok)F.sc[F.t]++;F.t=1-F.t;fn()}
 function addp(){const j=$("#pj").value.trim(),r=$("#pr").value.trim(),e=$("#pe").value.trim();if(!e||!(j||r))return toast("Add the English meaning plus Japanese or romaji.");S.fp.push({jp:j,ro:r,en:e});save();render()}
 function render(){$("#nav").innerHTML=tabs.map(([k,n])=>`<button class="${v===k?"on":""}" onclick="go('${k}')">${n}</button>`).join("");
-$("#main").innerHTML=Q?quizHTML():V[v]();if(v==="vocab"&&!Q)vlist();if(v==="speak"&&!Q){const i=$("#ci");if(i&&M.length)i.focus()}}
+$("#main").dataset.v=Q||KQ?"quiz":v;$("#main").innerHTML=Q?quizHTML():V[v]();if(v==="vocab"&&!Q)vlist();if(CAM&&$("#me"))$("#me").srcObject=CAM;if(v==="speak"&&!Q){const i=$("#ci");if(i&&M.length)i.focus()}}
 if("speechSynthesis" in window)speechSynthesis.getVoices();
 render();
 </script></body></html>
